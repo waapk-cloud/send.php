@@ -1,7 +1,7 @@
 <?php
 // Token dan Konfigurasi Waapk (isi token dan phone number ID Anda sendiri)
-$token = "";
-$phone_number_id = "";
+$token = "EAAbySK6utmsBTO0EDJC3faNo5mnuZBaRqQjU1mWSZAHK6KsfO58eCgWoqigiuq24sFY9O40Am7HD2f8YUdK4yJHWOb3ipvJkDsJ6wBRfgQDfXaP0Wk4jz0yqlok6oZBUyaYPZAtC3MnZBIB1PZALcSGjIAPi7c75I069kFCbkRFZBBnq9tDhhLrGKZC9cNCurnWxubyeI9MyGLzauLtZAAt9D9HR5rigTjZCZAp2Hnm53raSVZAN5ZA4fqTQf9QFGdbMMWwobU03Dvx4jcjeAgGvRKmzwrXjFVRCs1m1vZAsIG9gZDZD";
+$phone_number_id = "1427679550438011";
 
 // Memuat daftar nomor dari file kontak.php
 $numbers = require 'kontak.php';
@@ -28,7 +28,7 @@ if (!is_array($numbers) || empty($numbers)) {
 <body>
 <div class="container">
     <h2>🚀 Waapk - Laporan Pengiriman WhatsApp</h2>
-    <p>Memproses pengiriman pesan template <b>promo_topup_game</b> melalui <b>Waapk</b>...</p>
+    <p>Memproses pengiriman pesan template <b>hello_word</b> melalui <b>Waapk</b>...</p>
     <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
 
     <?php
@@ -48,27 +48,17 @@ if (!is_array($numbers) || empty($numbers)) {
         $url = "https://graph.facebook.com/v21.0/$phone_number_id/messages";
 
         // Struktur data dengan 3 parameter yang dibutuhkan oleh template promo_topup_game
-        $data = [
-            "messaging_product" => "whatsapp",
-            "to" => $to,
-            "type" => "template",
-            "template" => [
-                "name" => "promo_topup_game",
-                "language" => [
-                    "code" => "id"
-                ],
-                "components" => [
-                    [
-                        "type" => "body",
-                        "parameters" => [
-                            ["type" => "text", "text" => "IND0168"],              // Mengisi parameter {{1}}
-                            ["type" => "text", "text" => "220722"],             // Mengisi parameter {{2}}
-                            ["type" => "text", "text" => "https://bit.ly/npkindo168"] // Mengisi parameter {{3}}
-                        ]
-                    ]
-                ]
-            ]
-        ];
+      $data = [
+    "messaging_product" => "whatsapp",
+    "to" => $to,
+    "type" => "template",
+    "template" => [
+        "name" => "hello_world",
+        "language" => [
+            "code" => "en_US"
+        ]
+    ]
+];
 
         $headers = [
             "Authorization: Bearer " . $token,
