@@ -1,95 +1,63 @@
 <?php
-// Token dan Konfigurasi Waapk (isi token dan phone number ID Anda sendiri)
-$token = "EAAbySK6utmsBTO0EDJC3faNo5mnuZBaRqQjU1mWSZAHK6KsfO58eCgWoqigiuq24sFY9O40Am7HD2f8YUdK4yJHWOb3ipvJkDsJ6wBRfgQDfXaP0Wk4jz0yqlok6oZBUyaYPZAtC3MnZBIB1PZALcSGjIAPi7c75I069kFCbkRFZBBnq9tDhhLrGKZC9cNCurnWxubyeI9MyGLzauLtZAAt9D9HR5rigTjZCZAp2Hnm53raSVZAN5ZA4fqTQf9QFGdbMMWwobU03Dvx4jcjeAgGvRKmzwrXjFVRCs1m1vZAsIG9gZDZD";
-$phone_number_id = "1427679550438011";
+// 1. Panggil daftar kontak
+include 'kontak.php';
 
-// Memuat daftar nomor dari file kontak.php
-$numbers = require 'kontak.php';
+// 2. Masukkan Token & Phone Number ID terbaru dari halaman API Setup
+$token = 'EAAbySK6utmsBTFYHhw9BryvagRZBjXyixIXJc7c85A6M8EYHMYBZCJ0LZCxXTJGvZAe3hcf2T382rJi5P5IZCRaoBCLwJLO2KlGIomazGtYQpHhecU2CezoxGQvA4XeabNIXtS582yjF4zzOgQDZB7FPiCuZBZClYIHA1jIFoXmKXTD9ZAweXPFQWTIAc4JsDUPu5ZBYUmlEvp7xrP6r9TAQCoocx1e6KGdp0nlpRQEZBeqRZBmO68bBKfPIQqYeqDGDSvLqdIyvoxCpxraKqO96k55CIU2ZBXSYTq2Xy3NZA7YQEZD';
+$phone_number_id = '1427679550438011';
 
-if (!is_array($numbers) || empty($numbers)) {
-    die("<div style='font-family:sans-serif; padding:20px; color:red;'><b>Error:</b> Daftar kontak kosong atau file kontak.php tidak valid!</div>");
-}
-?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Waapk - Laporan Pengiriman WhatsApp</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; color: #333; }
-        .container { max-width: 800px; margin: auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        h2 { color: #075e54; margin-top: 0; border-bottom: 2px solid #25d366; padding-bottom: 10px; }
-        .log-item { padding: 12px 15px; margin-bottom: 10px; border-radius: 8px; font-size: 14px; border-left: 5px solid #ccc; background: #fafafa; }
-        .success { border-left-color: #25d366; background: #e8f5e9; color: #1b5e20; }
-        .error { border-left-color: #d32f2f; background: #ffebee; color: #c62828; }
-        .summary { margin-top: 20px; padding: 15px; background: #e0f2f1; border-radius: 8px; font-weight: bold; color: #004d40; }
-    </style>
-</head>
-<body>
-<div class="container">
-    <h2>🚀 Waapk - Laporan Pengiriman WhatsApp</h2>
-    <p>Memproses pengiriman pesan template <b>hello_word</b> melalui <b>Waapk</b>...</p>
-    <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+$url = "https://graph.facebook.com/v21.0/{$phone_number_id}/messages";
 
-    <?php
-    $success_count = 0;
-    $failed_count = 0;
+$success_count = 0;
+$failed_count = 0;
 
-    foreach ($numbers as $index => $to) {
-        $to = trim($to);
-        if (empty($to)) continue;
+echo "<h2>🚀 Waapk - Laporan Pengiriman WhatsApp</h2>";
+echo "<p>Memproses pengiriman pesan template <b>hello_world</b> melalui Waapk...</p><hr>";
 
-        if (empty($token) || empty($phone_number_id)) {
-            $failed_count++;
-            echo "<div class='log-item error'><b>[#".($index+1)."] Gagal</b> ke nomor <code>$to</code>. Detail: <pre style='margin:5px 0 0; white-space: pre-wrap;'>Token atau Phone Number ID Waapk belum diisi.</pre></div>";
-            continue;
-        }
+foreach ($contacts as $index => $phone) {
+    $nomor_urut = $index + 1;
+    
+    // Pastikan format nomor hanya angka (contoh: 6281376841694)
+    $clean_phone = preg_replace('/[^0-9]/', '', $phone);
 
-        $url = "https://graph.facebook.com/v21.0/$phone_number_id/messages";
-
-        // Struktur data dengan 3 parameter yang dibutuhkan oleh template promo_topup_game
-      $data = [
-    "messaging_product" => "whatsapp",
-    "to" => $to,
-    "type" => "template",
-    "template" => [
-        "name" => "hello_world",
-        "language" => [
-            "code" => "en_US"
+    $data = [
+        "messaging_product" => "whatsapp",
+        "to" => $clean_phone,
+        "type" => "template",
+        "template" => [
+            "name" => "hello_world", // Pastikan tertulis hello_world (bukan hello_word)
+            "language" => [
+                "code" => "en_US"
+            ]
         ]
-    ]
-];
+    ];
 
-        $headers = [
-            "Authorization: Bearer " . $token,
-            "Content-Type: application/json"
-        ];
+    $headers = [
+        "Authorization: Bearer " . $token,
+        "Content-Type: application/json"
+    ];
 
-        $ch = curl_init($url);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-        curl_setopt($ch, CURLOPT_POST, true);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    
+    // Tambahan agar tidak terblokir SSL di hosting gratis
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 
-        $response = curl_exec($ch);
-        curl_close($ch);
+    $response = curl_exec($ch);
+    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
 
-        $res_json = json_decode($response, true);
-
-        // Periksa apakah pesan berhasil dikirim
-        if (isset($res_json['messages'])) {
-            $success_count++;
-            echo "<div class='log-item success'><b>[#".($index+1)."] Berhasil</b> dikirim ke nomor: <code>$to</code></div>";
-          } else {
-            $failed_count++;
-            echo "<div class='log-item error'><b>[#".($index+1)."] Gagal</b> ke nomor <code>$to</code>. Detail: <pre style='margin:5px 0 0; white-space: pre-wrap;'>".htmlspecialchars($response)."</pre></div>";
-        }
+    if ($http_code == 200 || $http_code == 201) {
+        $success_count++;
+        echo "<div style='color:green; margin-bottom:10px;'>[#$nomor_urut] <b>Berhasil</b> ke nomor $clean_phone</div>";
+    } else {
+        $failed_count++;
+        echo "<div style='color:red; margin-bottom:10px;'>[#$nomor_urut] <b>Gagal</b> ke nomor $clean_phone. Detail:<br><code>" . htmlspecialchars($response) . "</code></div>";
     }
-    ?>
+}
 
-    <div class="summary">
-        📊 Ringkasan Waapk: Berhasil terkirim: <?= $success_count ?> | Gagal: <?= $failed_count ?>
-    </div>
-</div>
-</body>
-</html>
+echo "<hr><h3>📊 Ringkasan Waapk: Berhasil terkirim: $success_count | Gagal: $failed_count</h3>";
+?>
