@@ -3,7 +3,7 @@
 include 'kontak.php';
 
 // 2. Masukkan Token & Phone Number ID terbaru dari halaman API Setup
-$token = 'EAAbySK6utmsBTGSQmrNTaZAyKqoJkWKGWzzVSL6lUYed3YrsOEbhzQVFBxTpRpQM5F6jyBh9WZBDg8JPzJjXpEIdhWdS0Q5eWxm7KPYK7kNgZCrl7v1QqTk88OevEQQVmzZAWzafc108XqXiOtzzkgr67SRonYDwTPj8kVbv6eB4xwpWXFRLu4WhcrLPvkUMpNAJoRVLgFZCTM6gcUjPvxFe2SEQ1PurI0QdqWF2umtcRqb92ZArm1QLWPWfYeFoIgMM9O7FpurSQ7uLTEhMyG5NmqN3e0mNJVLSUlGAZDZD';
+$token = 'akses_token_apk';
 $phone_number_id = '1427679550438011';
 
 $url = "https://graph.facebook.com/v21.0/{$phone_number_id}/messages";
