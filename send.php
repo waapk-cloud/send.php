@@ -3,7 +3,7 @@
 include 'kontak.php';
 
 // 2. Masukkan Token & Phone Number ID terbaru dari halaman API Setup
-$token = 'EAAbySK6utmsBTFYHhw9BryvagRZBjXyixIXJc7c85A6M8EYHMYBZCJ0LZCxXTJGvZAe3hcf2T382rJi5P5IZCRaoBCLwJLO2KlGIomazGtYQpHhecU2CezoxGQvA4XeabNIXtS582yjF4zzOgQDZB7FPiCuZBZClYIHA1jIFoXmKXTD9ZAweXPFQWTIAc4JsDUPu5ZBYUmlEvp7xrP6r9TAQCoocx1e6KGdp0nlpRQEZBeqRZBmO68bBKfPIQqYeqDGDSvLqdIyvoxCpxraKqO96k55CIU2ZBXSYTq2Xy3NZA7YQEZD';
+$token = 'EAAbySK6utmsBTGSQmrNTaZAyKqoJkWKGWzzVSL6lUYed3YrsOEbhzQVFBxTpRpQM5F6jyBh9WZBDg8JPzJjXpEIdhWdS0Q5eWxm7KPYK7kNgZCrl7v1QqTk88OevEQQVmzZAWzafc108XqXiOtzzkgr67SRonYDwTPj8kVbv6eB4xwpWXFRLu4WhcrLPvkUMpNAJoRVLgFZCTM6gcUjPvxFe2SEQ1PurI0QdqWF2umtcRqb92ZArm1QLWPWfYeFoIgMM9O7FpurSQ7uLTEhMyG5NmqN3e0mNJVLSUlGAZDZD';
 $phone_number_id = '1427679550438011';
 
 $url = "https://graph.facebook.com/v21.0/{$phone_number_id}/messages";
